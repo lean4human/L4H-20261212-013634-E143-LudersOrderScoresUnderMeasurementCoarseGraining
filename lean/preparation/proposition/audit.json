@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one and one-outcome measurements are allowed. Zero effects satisfy positivity and can occur in a complete family.",
+      "clause": "finite-povms",
+      "conclusion": "The score comparison applies to every admissible pair of measurements in the specified finite dimension.",
+      "definitions": "Complex square matrices implement operators. The target tests positivity by Hermiticity and nonnegative quadratic forms and tests completeness by summing the family to the identity.",
+      "dependencies": "The mathematical identification uses the finite-dimensional characterization of positive semidefinite matrices and the definition of a positive operator valued measurement.",
+      "hypotheses": "Both families are positive operator valued measurements. The assumptions allow nonprojective effects and degenerate effects.",
+      "nonvacuity": "An identity effect at one outcome with zero effects at the remaining indices gives a measurement for each positive outcome count.",
+      "quantifiers": "The ambient dimension and the two finite outcome counts are arbitrary positive integers. The same dimension is used for each measurement.",
+      "scope_and_credit": "Wu sets the finite-dimensional domain in Section Two, subsection A, and gives the two-measurement definitions across printed pages two and three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singular density matrices and effects are allowed. The positive square root of a zero effect is the zero operator.",
+      "clause": "density-and-roots",
+      "conclusion": "Universal root-family binders select the unique positive semidefinite square roots used in the Lüders instruments for the three families.",
+      "definitions": "The density predicate imposes the positive semidefinite condition and trace one. The root predicate requires a positive semidefinite matrix whose square is the effect.",
+      "dependencies": "This correspondence uses existence and uniqueness of positive semidefinite square roots in finite dimensions and the usual trace normalization.",
+      "hypotheses": "The ambient dimension is positive and each effect is positive semidefinite, including each sum of effects in the merged family.",
+      "nonvacuity": "The normalized identity provides a density matrix. The spectral theorem gives a positive semidefinite square root for each effect, including a zero effect.",
+      "quantifiers": "Every score ranges over all density matrices on the fixed space. Each of the fine and merged effect families has a root for every outcome.",
+      "scope_and_credit": "The fixed Lüders convention is Wu’s in Section Two, subsection A, printed page three. The merged effect convention is on printed page four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero sequential effect gives a zero entry. One-outcome families still produce a record indexed by the remaining measurement.",
+      "clause": "luders-order-records",
+      "conclusion": "The target retains the outcome pair in the same order in both records. Taking the real part preserves the trace of a density matrix times a positive sequential effect.",
+      "definitions": "For the forward record the root of the first measurement sandwiches the second effect. For the reverse record the second measurement root sandwiches the first effect.",
+      "dependencies": "The identification uses the cyclic trace property and positivity of each sequential effect, which gives a real, nonnegative trace against a density matrix.",
+      "hypotheses": "The two records have the same input and the same pair of measurements. Each sandwich uses the root of the effect measured first.",
+      "nonvacuity": "The sequential effect families sum to the identity using completeness of each measurement. Their traces against a density matrix are nonnegative and sum to one.",
+      "quantifiers": "For each common input state, both orders produce a probability entry at every pair of outcomes indexed by measurement.",
+      "scope_and_credit": "Wu gives the measurement labels and both sandwiched sequential effects immediately after Equation One on printed page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero probability contributes zero to entropy and to an affinity term containing it. Equal records have all three distances zero.",
+      "clause": "three-distance-functions",
+      "conclusion": "The three Lean functions reproduce the three distances in Definition One. Dividing the natural-log entropy by the natural logarithm of two gives bits.",
+      "definitions": "Total variation halves the sum of absolute differences. Jensen–Shannon divergence uses the entropy of the pointwise average less the mean of the two entropies. Squared Hellinger is one minus affinity.",
+      "dependencies": "The change of logarithm base and the zero-term entropy convention give the stated entropy. Each summation runs over the full product of the two finite outcome sets.",
+      "hypotheses": "All entries are probabilities. The average used for Jensen–Shannon is also a distribution, and every product under a Hellinger square root is nonnegative.",
+      "nonvacuity": "The construction of normalized joint records ensures that these formulas apply on every admissible state and that all three values are finite.",
+      "quantifiers": "Each of the three functions applies to both records on the same finite outcome set, with summation over every outcome pair.",
+      "scope_and_credit": "Wu defines the three scores in Definition One on printed page three. The entropy normalization retains his choice of bits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The optimization includes pure and singular states. The maximizing state for one score or one measurement pair can differ from the maximizing state for another.",
+      "clause": "separate-state-maxima",
+      "conclusion": "Every range has an attained maximum, so the supremum used in Lean has the value of the maximum in the frozen manuscript.",
+      "definitions": "The target uses the supremum of the range of the distance evaluated on the density-state subtype. The fine and coarse score calls each have their own range.",
+      "dependencies": "Wu’s Proposition One, part two, gives attainment. The finite-dimensional state space and the three distribution functions justify the interpretation of supremum.",
+      "hypotheses": "Density states form a nonempty compact set in finite dimensions. All three distances are continuous on these records, with entropy extended at zero.",
+      "nonvacuity": "The normalized identity belongs to each state domain. Proposition One guarantees attainment and identifies pure-state maximizers.",
+      "quantifiers": "For each distance and measurement pair, the optimization ranges over the entire density-state set. The two records inside one distance share one state.",
+      "scope_and_credit": "Definition One and Proposition One fix the maximization. The separate coarse and fine calls instantiate the same definition on different measurement pairs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A bijection just relabels outcomes. A map to a singleton combines all first-measurement effects. Surjectivity automatically excludes too many coarse labels.",
+      "clause": "all-outcome-mergings",
+      "conclusion": "The resulting effects form a complete measurement because each original outcome contributes to precisely one fiber sum.",
+      "definitions": "A merged effect is the sum over exactly one fiber. The target sums over all original indices and uses the zero operator outside the fiber.",
+      "dependencies": "The verification uses finite partition sums and closure of positive semidefinite operators under addition.",
+      "hypotheses": "Surjectivity gives a nonempty fiber at every named coarse outcome, and positivity of each fine effect ensures positivity of the fiber sum.",
+      "nonvacuity": "Identity maps and maps to a singleton give actual surjections. More generally each partition into nonempty blocks admits a labeling and such a map.",
+      "quantifiers": "For all four positive size parameters and both fine measurements, the target considers every surjective map from the first outcome set to the merged set.",
+      "scope_and_credit": "This formalizes Wu’s merged outcomes in the paragraph following Proposition One on printed page four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When all first outcomes merge, the merged effect is the identity and both orders agree. A zero merged effect uses the zero root.",
+      "clause": "merged-effect-instrument",
+      "conclusion": "The forward and reverse records of the coarse measurement use the new merged effects and their Lüders roots where the respective trace formula requires them.",
+      "definitions": "The merged Lüders update sandwiches the state by the positive square root of the fiber sum. The same second-measurement instrument is used in both comparisons.",
+      "dependencies": "This clause combines the sandwich formulas on printed page three with the merged-effect instrument described on printed page four.",
+      "hypotheses": "The merged effects are positive semidefinite and sum to identity. The target requires a positive square root of each merged effect.",
+      "nonvacuity": "Each admissible fine measurement and surjection yields a merged family with positive roots, so valid coarse instruments exist for the quantified comparisons.",
+      "quantifiers": "The fine measurement, the unchanged second measurement, and the merged measurement each supply roots for every effect in the relevant family.",
+      "scope_and_credit": "Wu distinguishes reimplementation of the instrument under an effect merger from classical postprocessing of already generated outcomes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Outcome relabeling admits equality. Merging to one outcome gives zero coarse score, consistent with the weak direction of all three comparisons.",
+      "clause": "coarse-score-nonincreasing",
+      "conclusion": "All three comparisons use weak inequality oriented from the coarse score to the fine score, expressing the proposed universal nonincrease.",
+      "definitions": "The left score uses the merged family and its roots. The right score uses the fine family and its roots, with the same second measurement on both sides.",
+      "dependencies": "The statement depends on Definition One and the description of coarse measurement instruments. The published data processing result concerns processing of records.",
+      "hypotheses": "The positive finite size, completeness, positive roots, and surjection assumptions apply to each comparison. Each score optimizes independently over input states.",
+      "nonvacuity": "The admissible inputs include identity partitions and partitions with genuine outcome mergers. Every score is defined on a nonempty state set.",
+      "quantifiers": "For every admissible pair and surjection the target asserts the conjunction of the total variation, Jensen–Shannon, and squared Hellinger comparisons.",
+      "scope_and_credit": "The open question belongs to Shengjun Wu, Section Two subsection B and Section Eight. Symmetry under swapping the two measurements yields the corresponding one-side comparison for the other measurement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "440b5d90ef52cdd1ed369251f79366fe2934dd7504ffb0d08dee9a0cb2791167",
+  "repository": "lean4human/L4H-20261212-013634-E143-LudersOrderScoresUnderMeasurementCoarseGraining",
+  "reviewer_operation": "site-review-HZ61vbKI18YQ5xURQnq8FcOqA4MLd2jnwL837lyvlwE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source check joins Section Two subsection A’s finite-dimensional Lüders records and Definition One’s three maximized distances to subsection B’s merged-effect instrument and Section Eight’s open question. The frozen text and Lean cover all pairs, all outcome partitions of one measurement, all three weak comparisons, and independent maximization on the fine and coarse sides. The fixed qubit angle theorem and the published postprocessing result concern distinct operations and have separate attributions.",
+  "source_digest": "35f8486e5be012951851f2a0f7ab430a9f8c94901f7daf3d433f5b164c3a1441",
+  "target_id": "proposition"
+}

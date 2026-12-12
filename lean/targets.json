@@ -24,6 +24,30 @@
           "value": "测量效果合并后会确定新的测量仪器。这个问题检验三个顺序评分是否仍满足不相容性量所要求的粗粒化下不增性质。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one, one coarse outcome, relabelings, zero effects, zero-probability terms, and singular state matrices are admitted by the definitions.",
+        "correspondence": {
+          "conclusion": "Each of the three separately optimized scores after the merger is required to be at most its original value, for every pair of measurements and every outcome merger.",
+          "correspondence": "The trace products use a common state within each pair of records. The target’s independent suprema equal the manuscript’s maxima by attainment. A conjunction encodes the three comparisons.",
+          "definitions": "The two sandwiched trace records, three distribution distances, and state maxima come from Definition One and its preceding definitions. A surjection represents a partition of one outcome set.",
+          "hypotheses": "The setting is finite-dimensional complex space with two finite positive operator valued measurements and positive semidefinite roots for their effects and the merged effects.",
+          "reviewer": "site-review-HZ61vbKI18YQ5xURQnq8FcOqA4MLd2jnwL837lyvlwE",
+          "scope": "The question covers the two-measurement order scores of Definition One. Swapping measurements, transposing outcome labels, and using symmetry of the distances covers merging on the other side. The qubit angle question in subsection C has its own quantifiers.",
+          "source_statement": "Wu describes merging measurement outcomes and using the Lüders instrument of the merged effect on printed page four, and lists order scores under measurement coarse graining as open on printed page fifteen."
+        },
+        "dependencies": "Use the Lüders record equations and Definition One on printed page three, Proposition One and the following paragraph on printed page four, and the open problem in Section Eight on printed page fifteen.",
+        "domains": "The dimension and outcome counts are positive integers. Operators are finite complex matrices, measurements are finite complete positive families, and input states are positive matrices of trace one.",
+        "evidence": {
+          "audit_sha256": "8b9615e11bb800b8bd7b68041dd77e369e7f79ad5f76b41af2f762ac9e74d075",
+          "owner_pull_request": 1,
+          "proposal_sha256": "440b5d90ef52cdd1ed369251f79366fe2934dd7504ffb0d08dee9a0cb2791167"
+        },
+        "nonvacuity": "Normalized identity states, complete families of effects, and surjective outcome maps provide admissible inputs. Positive semidefinite roots exist for every effect and every merged effect.",
+        "preparer": "site-publication-bb959ac18ec2fc3a33c11ff69ed82c1ec7d67c0e",
+        "reviewer": "site-review-HZ61vbKI18YQ5xURQnq8FcOqA4MLd2jnwL837lyvlwE",
+        "source_sha256": "35f8486e5be012951851f2a0f7ab430a9f8c94901f7daf3d433f5b164c3a1441",
+        "target_digest": "e5de8b977a8507f669c27093cb6ddcae53468ddba5e7b60fa41ddeda47e20000"
+      },
       "source": {
         "authors": [
           "Shengjun Wu"
@@ -34,7 +58,7 @@
         "revision": "bb959ac18ec2fc3a33c11ff69ed82c1ec7d67c0e",
         "sha256": "35f8486e5be012951851f2a0f7ab430a9f8c94901f7daf3d433f5b164c3a1441"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e5de8b977a8507f669c27093cb6ddcae53468ddba5e7b60fa41ddeda47e20000"
     }
   }
