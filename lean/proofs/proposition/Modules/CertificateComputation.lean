@@ -50,20 +50,46 @@ theorem LuderQ.test_iff (A : Matrix (Fin 2) (Fin 2) ℚ) :
 theorem LuderQ.coarse_value :
     (∑ p : Fin 2 × Fin 3, |LuderQ.coarse p.1 p.2 0 0|) / 2 =
       (3450086 / 26304525 : ℚ) := by
-  decide +kernel
+  norm_num [Fintype.sum_prod_type, Fin.sum_univ_two, Fin.sum_univ_three, LuderQ.coarse,
+    LuderQ.mergedRoot,LuderQ.merged,LuderQ.fine,LuderQ.EMat,LuderQ.FMat,
+    Matrix.trace_fin_two,Matrix.mul_fin_two,Matrix.mul_apply,Matrix.one_apply,
+    Matrix.sub_apply,Matrix.smul_apply,Matrix.vecMul,dotProduct,smul_eq_mul]
 
 theorem LuderQ.merged_root_id :
     LuderQ.mergedRoot * LuderQ.mergedRoot = LuderQ.merged := by
-  decide +kernel
+  ext i j
+  fin_cases i <;> fin_cases j <;> norm_num [LuderQ.EMat, LuderQ.FMat, LuderQ.merged, LuderQ.mergedRoot,
+    Matrix.mul_apply, Matrix.smul_apply, Matrix.sub_apply, Matrix.one_apply,
+    Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.head_cons,
+    Matrix.empty_val', Matrix.trace, Matrix.diag_apply, Fin.sum_univ_two,
+    Fin.sum_univ_three, smul_eq_mul]
 
 theorem LuderQ.merged_psd_test : LuderQ.psdTest LuderQ.mergedRoot = true := by
-  decide +kernel
+  rw [LuderQ.test_iff]
+  norm_num [LuderQ.EMat, LuderQ.FMat, LuderQ.merged, LuderQ.mergedRoot,
+    Matrix.mul_apply, Matrix.smul_apply, Matrix.sub_apply, Matrix.one_apply,
+    Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.head_cons,
+    Matrix.empty_val', Matrix.trace, Matrix.diag_apply, Fin.sum_univ_two,
+    Fin.sum_univ_three, smul_eq_mul]
 
 theorem LuderQ.partition_id :
     LuderQ.EMat 0 + LuderQ.EMat 1 = LuderQ.merged ∧
     (∑ a, LuderQ.EMat a) = 1 ∧ (∑ b, LuderQ.FMat b) = 1 := by
-  decide +kernel
+  refine ⟨?_, ?_, ?_⟩ <;> ext i j <;> fin_cases i <;> fin_cases j <;>
+    norm_num [Matrix.add_apply, Matrix.sum_apply, LuderQ.EMat, LuderQ.FMat, LuderQ.merged, LuderQ.mergedRoot,
+    Matrix.mul_apply, Matrix.smul_apply, Matrix.sub_apply, Matrix.one_apply,
+    Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.head_cons,
+    Matrix.empty_val', Matrix.trace, Matrix.diag_apply, Fin.sum_univ_two,
+    Fin.sum_univ_three, smul_eq_mul]
 
 theorem LuderQ.slack_test : ∀ s : Fin 3 × Fin 3 → Bool,
     LuderQ.psdTest (LuderQ.slack s) = true := by
   decide +kernel
+
+theorem LuderQ.merged_psd : LuderQ.psdTest LuderQ.merged = true := by
+  rw [LuderQ.test_iff]
+  norm_num [LuderQ.EMat, LuderQ.FMat, LuderQ.merged, LuderQ.mergedRoot,
+    Matrix.mul_apply, Matrix.smul_apply, Matrix.sub_apply, Matrix.one_apply,
+    Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.head_cons,
+    Matrix.empty_val', Matrix.trace, Matrix.diag_apply, Fin.sum_univ_two,
+    Fin.sum_univ_three, smul_eq_mul]

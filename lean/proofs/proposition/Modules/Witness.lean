@@ -26,13 +26,49 @@ theorem LuderQ.E_data : ∀ a : Fin 3,
     LuderQ.psdTest (LuderQ.EMat a) = true ∧
     0 < (LuderQ.EMat a).trace ∧
     LuderQ.EMat a * LuderQ.EMat a = (LuderQ.EMat a).trace • LuderQ.EMat a := by
-  decide +kernel
+  intro a
+  refine ⟨?_, ?_, ?_⟩
+  · rw [LuderQ.test_iff]
+    fin_cases a <;> norm_num [LuderQ.EMat, LuderQ.FMat, LuderQ.merged, LuderQ.mergedRoot,
+    Matrix.mul_apply, Matrix.smul_apply, Matrix.sub_apply, Matrix.one_apply,
+    Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.head_cons,
+    Matrix.empty_val', Matrix.trace, Matrix.diag_apply, Fin.sum_univ_two,
+    Fin.sum_univ_three, smul_eq_mul]
+  · fin_cases a <;> norm_num [LuderQ.EMat, LuderQ.FMat, LuderQ.merged, LuderQ.mergedRoot,
+    Matrix.mul_apply, Matrix.smul_apply, Matrix.sub_apply, Matrix.one_apply,
+    Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.head_cons,
+    Matrix.empty_val', Matrix.trace, Matrix.diag_apply, Fin.sum_univ_two,
+    Fin.sum_univ_three, smul_eq_mul]
+  · ext i j
+    fin_cases a <;> fin_cases i <;> fin_cases j <;> norm_num [LuderQ.EMat, LuderQ.FMat, LuderQ.merged, LuderQ.mergedRoot,
+    Matrix.mul_apply, Matrix.smul_apply, Matrix.sub_apply, Matrix.one_apply,
+    Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.head_cons,
+    Matrix.empty_val', Matrix.trace, Matrix.diag_apply, Fin.sum_univ_two,
+    Fin.sum_univ_three, smul_eq_mul]
 
 theorem LuderQ.F_data : ∀ a : Fin 3,
     LuderQ.psdTest (LuderQ.FMat a) = true ∧
     0 < (LuderQ.FMat a).trace ∧
     LuderQ.FMat a * LuderQ.FMat a = (LuderQ.FMat a).trace • LuderQ.FMat a := by
-  decide +kernel
+  intro a
+  refine ⟨?_, ?_, ?_⟩
+  · rw [LuderQ.test_iff]
+    fin_cases a <;> norm_num [LuderQ.EMat, LuderQ.FMat, LuderQ.merged, LuderQ.mergedRoot,
+    Matrix.mul_apply, Matrix.smul_apply, Matrix.sub_apply, Matrix.one_apply,
+    Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.head_cons,
+    Matrix.empty_val', Matrix.trace, Matrix.diag_apply, Fin.sum_univ_two,
+    Fin.sum_univ_three, smul_eq_mul]
+  · fin_cases a <;> norm_num [LuderQ.EMat, LuderQ.FMat, LuderQ.merged, LuderQ.mergedRoot,
+    Matrix.mul_apply, Matrix.smul_apply, Matrix.sub_apply, Matrix.one_apply,
+    Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.head_cons,
+    Matrix.empty_val', Matrix.trace, Matrix.diag_apply, Fin.sum_univ_two,
+    Fin.sum_univ_three, smul_eq_mul]
+  · ext i j
+    fin_cases a <;> fin_cases i <;> fin_cases j <;> norm_num [LuderQ.EMat, LuderQ.FMat, LuderQ.merged, LuderQ.mergedRoot,
+    Matrix.mul_apply, Matrix.smul_apply, Matrix.sub_apply, Matrix.one_apply,
+    Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.head_cons,
+    Matrix.empty_val', Matrix.trace, Matrix.diag_apply, Fin.sum_univ_two,
+    Fin.sum_univ_three, smul_eq_mul]
 
 theorem LuderC.E_povm :
     (∀ a, LuderC.Positive (LuderC.E a)) ∧ (∑ a, LuderC.E a) = 1 := by

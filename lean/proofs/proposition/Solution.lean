@@ -63,8 +63,7 @@ theorem LuderC.merge_povm :
     fin_cases a
     · change LuderC.Positive (LuderC.merge 0)
       rw [LuderC.merge_zero]
-      have h : LuderQ.psdTest LuderQ.merged = true := by decide +kernel
-      exact LuderC.cast_psd _ h
+      exact LuderC.cast_psd _ LuderQ.merged_psd
     · change LuderC.Positive (LuderC.merge 1)
       rw [LuderC.merge_one]
       exact LuderC.E_povm.1 _
